@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#ecefe6">
+ <title>Cupid-华中科技大学三维校园</title>
+ <link rel="icon" href="hust-seal.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="preload" href="assets/cover.webp" as="image">
+</head>
+<body>
+ <main id="space" aria-label="三维校园">
+  <canvas id="world" tabindex="0" aria-label="校园模型。拖动旋转，右键平移，滚轮缩放"></canvas>
+  <div class="wash"></div>
+  <div id="pins" class="interface"></div>
+  <svg id="lines" class="interface" aria-hidden="true"></svg>
+  <div id="number" class="interface" hidden></div>
+ </main>
+ <div id="ui" class="interface">
+  <header>
+   <button id="brand" title="回到全校视图" aria-label="华中科技大学，回到全校视图">
+    <img class="logo" src="hust-seal.svg" alt="">
+    <span><img class="lettering" src="hust-name.svg" alt="华中科技大学"><span class="campus">Cupid<i></i>洪山主校区</span></span>
+   </button>
+   <nav class="glass tabs" aria-label="分区">
+    <button data-view="all" class="active">全校</button><button data-view="west">西区</button><button data-view="east">东区</button>
+   </nav>
+   <div class="headerTools">
+    <div id="find" class="glass">
+     <span data-icon="search"></span>
+     <input id="query" type="search" placeholder="搜索建筑、道路或地标" autocomplete="off" spellcheck="false" aria-label="搜索建筑、道路或地标" aria-controls="hits">
+     <kbd>/</kbd>
+    </div>
+    <button class="glass single" data-action="layers" data-icon="layers" title="显示图层"></button>
+    <button class="glass single" data-action="light" data-icon="sun" title="光照与季节"></button>
+   </div>
+  </header>
+
+  <div class="rail">
+   <button id="compass" class="glass" title="正北朝上" aria-label="正北朝上"><svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+    <g id="direction"><text x="28" y="11.8" font-size="10" fill="#1d3f38" font-weight="700" text-anchor="middle" font-family="Georgia">N</text>
+    <path d="M28 14 34 32 28 29 22 32Z" fill="#b75136"/><path d="M28 46 34 32 28 29 22 32Z" fill="#31574b"/>
+    <path d="M28 14V46L22 32Z" fill="#ffffff" opacity=".25"/></g>
+   </svg></button>
+   <div class="glass tools">
+    <button data-action="in" data-icon="plus" title="放大"></button>
+    <button data-action="out" data-icon="minus" title="缩小"></button>
+    <button data-action="home" data-icon="home" title="回到全校视图"></button>
+   </div>
+   <div class="glass tools">
+    <button data-action="plan" data-icon="map" title="校园平面图"></button>
+    <button data-action="walk" data-icon="walk" title="步行视角与沿路漫游"></button>
+    <button data-action="measure" data-icon="rule" title="两点测距与剖面"></button>
+   </div>
+   <div class="glass tools extra">
+    <button data-action="gallery" data-icon="gallery" title="影像馆 · 图录、全景与影片"></button>
+    <button data-action="shot" data-icon="camera" title="导出无界面高清图"></button>
+    <button data-action="full" data-icon="full" title="全屏"></button>
+    <button data-action="help" data-icon="help" title="操作和数据来源"></button>
+   </div>
+   <button class="glass single mobile-more" data-action="more" data-icon="more" title="更多工具"></button>
+  </div>
+  <div class="foot">
+   <div class="caption">
+    <div class="capline"><span id="counter">01 / 36</span><span id="district">洪山主校区</span></div>
+    <button id="location" title="查看地点资料"><span id="placeTitle">全校鸟瞰</span><span data-icon="info"></span></button>
+    <div id="scale" aria-label="视图中心比例尺"><span></span><em></em></div>
+   </div>
+   <div class="glass reel" id="reel">
+    <button data-action="play" id="play" title="自动导览" data-icon="play"></button>
+    <button data-action="prev" data-icon="left" title="上一处"></button>
+    <div id="frames" aria-label="取景点列表"></div>
+    <button data-action="next" data-icon="right" title="下一处"></button>
+    <button class="fold" data-action="fold" data-icon="down" title="收起取景点"></button>
+   </div>
+   <button class="glass" id="minimap" data-action="plan" title="展开校园平面图">
+    <canvas id="mini"></canvas><span data-icon="expand"></span>
+   </button>
+  </div>
+  <button id="copyright" data-action="help">© OpenStreetMap contributors</button>
+  <button id="clean" data-action="clean" title="隐藏界面  H" data-icon="eye"></button>
+
+  <div class="popup glass" id="search" hidden>
+   <div class="sectionTitle"><b id="resultsTitle">推荐地点</b><button data-action="dismiss" data-icon="close" title="关闭检索"></button></div>
+   <div id="hits"></div>
+  </div>
+  <div class="popup glass" id="layers" hidden>
+   <div class="sectionTitle"><h2>显示图层</h2><button data-action="dismiss" data-icon="close" title="关闭图层"></button></div>
+   <div class="switches" id="checks"></div>
+   <div class="row gap"><button class="plain" data-action="reset">恢复默认</button><span id="nBuilding"></span></div>
+  </div>
+  <div class="popup glass" id="light" hidden>
+   <div class="sectionTitle"><h2>光照与季节</h2><button data-action="dismiss" data-icon="close" title="关闭环境设置"></button></div>
+   <div class="setting">日照</div>
+   <div class="options"><button data-light="day" class="active">晴昼</button><button data-light="afternoon">斜阳</button><button data-light="dusk">暮色</button><button data-light="solar">日影</button></div>
+   <section id="sunStudy" hidden>
+    <div class="row"><input id="sunDate" type="date" value="2026-06-21" aria-label="日影日期"><button id="solarNoon">回到正午</button></div>
+    <div class="row"><span>武汉　·　北京时间</span><b id="solarTime"></b></div>
+    <canvas width="528" height="120" id="sunPlot" aria-label="当日太阳高度角变化"></canvas>
+    <input id="sunMinutes" type="range" step="5" aria-label="北京时间">
+    <div class="solarStats"><span>高度角<b id="sunAltitude"></b></span><span>方位角<b id="sunAzimuth"></b></span><span>10 米杆影长<b id="sunLength"></b></span></div>
+    <small>方位角以正北为 0°，顺时针增加。</small>
+   </section>
+   <div class="setting">林冠色彩</div>
+   <div class="options"><button data-season="spring"><i class="spring"></i>春</button><button data-season="summer" class="active"><i class="summer"></i>夏</button><button data-season="autumn"><i class="autumn"></i>秋</button></div>
+   <div class="setting">渲染精度</div>
+   <div class="options"><button data-quality="fast">流畅</button><button data-quality="auto" class="active">均衡</button><button data-quality="fine">精细</button></div>
+   <label class="toggle">实时阴影<input id="shadow" type="checkbox" checked></label>
+  </div>
+  <aside id="card" class="popup glass" hidden>
+   <div class="sectionTitle"><div class="overline" id="zone"></div><button data-action="discard" data-icon="close" title="关闭资料"></button></div>
+   <h1 id="cardName"></h1><p id="note"></p>
+   <div id="metrics"></div><div class="aside" id="basis"></div>
+   <details id="meshInfo" hidden><summary>网格数据与单体导出</summary><p id="meshBody"></p>
+    <button id="saveMesh">导出单体 GLB　↓</button>
+   </details>
+   <div class="cardActions"><button data-action="refocus" class="primary"><span data-icon="focus"></span>定位</button><button data-action="orbit"><span data-icon="orbit"></span>环绕</button><button data-action="above"><span data-icon="above"></span>俯视</button></div>
+   <button id="singleView" data-action="single" hidden><span data-icon="expand"></span>单独查看建筑</button>
+   <div class="placeLinks" id="placeLinks" hidden>
+    <a id="plateLink" target="_blank" rel="noopener">建筑图录 ↗</a>
+    <a id="panoLink" target="_blank" rel="noopener">360° 全景 ↗</a>
+    <a id="orthoLink" target="_blank" rel="noopener">建筑对照 ↗</a>
+    <a id="overheadLink" target="_blank" rel="noopener">正射图 ↗</a>
+   </div>
+  </aside>
+  <div id="more" class="popup glass" hidden>
+   <button data-action="gallery"><span data-icon="gallery"></span>影像馆</button>
+   <button data-action="shot"><span data-icon="camera"></span>导出高清图</button>
+   <button data-action="full"><span data-icon="full"></span>全屏显示</button>
+   <button data-action="clean"><span data-icon="eye"></span>隐藏界面</button>
+   <button data-action="help"><span data-icon="help"></span>操作和来源</button>
+  </div>
+  <div id="mode" class="glass" hidden>
+   <span id="modeIcon"></span><div><b></b><div id="modeNote"></div></div>
+   <button data-action="cancel" data-icon="close" title="结束工具"></button>
+  </div>
+  <div id="walking" hidden>
+   <div id="pad"><i></i></div>
+   <div class="updown glass"><button data-move="KeyE" data-icon="up" title="升高"></button><button data-move="KeyQ" data-icon="down" title="降低"></button></div>
+  </div>
+  <div id="examples" class="glass" hidden><small>示例剖面</small></div>
+  <section id="walkShelf" class="glass" hidden>
+   <div class="sectionTitle"><b>沿路漫游</b><button id="shelfFold" data-icon="down" title="收起路线"></button></div>
+   <div id="routeList"></div>
+  </section>
+  <section id="rideHUD" class="glass" aria-label="沿路漫游" hidden>
+   <button id="rideOverview" title="点击路线跳转位置"><svg viewBox="0 0 3776 2816" preserveAspectRatio="none">
+    <polyline id="rideMap" fill="none" stroke="#b74622" stroke-linecap="round" stroke-linejoin="round" stroke-width="64"/>
+    <g id="rideDot"><circle r="115" fill="#fff" stroke="#174738" stroke-width="32"/><path d="M0 -108L-69 69L0 35L69 69Z" fill="#b64a27"/></g>
+   </svg></button>
+   <div class="travel">
+    <div class="travelTop"><b id="rideRoad"></b><span id="rideMeter"></span></div>
+    <input type="range" id="ridePosition" min="0" max="10000" value="0" aria-label="沿路线移动">
+    <div class="travelBottom">
+     <button id="ridePlay" title="暂停漫游" data-icon="pause"></button>
+     <button id="routeSpeed" title="切换速度"></button><button id="routeHeight" title="切换高度"></button>
+     <button id="routeCenter" data-icon="focus" title="朝向道路  R"></button>
+     <button id="rideFree" title="在当前位置自由移动">自由行走</button>
+     <button id="rideMore" title="更换路线">换路线</button>
+    </div>
+   </div>
+  </section>
+  <div id="sectionBox" class="glass" hidden>
+   <div class="row"><b>模型剖面</b><span id="sectionReading"></span><button id="saveProfile" title="导出沿线模型采样点">CSV ↓</button><button id="collapseProfile">收起</button></div>
+   <canvas id="profile" aria-label="地形与建筑剖面。移入或拖动查看高程"></canvas>
+   <div class="row"><small id="sectionScale"></small></div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <section id="singleHUD" hidden>
+   <div class="objectHeader glass">
+    <div class="objectLabel"><span id="singleIndex"></span><span id="singleZone"></span></div>
+    <h2 id="singleTitle"></h2><span id="singleBounds"></span>
+   </div>
+   <div class="objectRow glass">
+    <button id="singlePrevious" title="上一个建筑" data-icon="left"></button>
+    <button id="singleFit" title="复位" data-icon="focus"></button>
+    <button id="singleSide" title="正向低视角">立面</button>
+    <button id="singlePlan" title="由上向下">屋顶</button>
+    <button id="singleTurn" title="环绕查看" data-icon="orbit"></button>
+    <button id="singleBase" title="显示或隐藏底座" data-icon="layers"></button>
+    <button id="singleSave" title="导出单体 GLB">GLB ↓</button>
+    <button id="singleNext" title="下一个建筑" data-icon="right"></button>
+   </div>
+   <button id="singleExit" class="glass"><span data-icon="left"></span>回到校园</button>
+  </section>
+  <div class="modal" id="plan" hidden>
+   <section class="glass">
+    <div class="sectionTitle"><div><div class="overline">洪山主校区</div><h2>校园平面图</h2></div><button data-action="dismiss" data-icon="close" title="关闭平面图"></button></div>
+    <div class="chart"><canvas id="map" aria-label="校园平面图，点击任意校内地点返回实景"></canvas>
+     <div class="glass tools"><button data-map="1.7" data-icon="plus" title="放大地图"></button><button data-map="0.59" data-icon="minus" title="缩小地图"></button><button data-map="0" data-icon="focus" title="重置地图"></button></div>
+    </div>
+    <div class="mapFooter"><span>选择地点进入三维视图</span><span>© OpenStreetMap contributors</span></div>
+   </section>
+  </div>
+  <div class="modal" id="help" hidden>
+   <section class="glass">
+    <div class="sectionTitle"><div class="overline">Cupid-华中科技大学三维校园</div><button data-action="dismiss" data-icon="close" title="关闭操作指南"></button></div>
+    <h2>操作指南</h2>
+    <div class="guide">
+     <div><kbd>拖动</kbd>旋转视角</div><div><kbd>右键拖动</kbd>移动位置</div>
+     <div><kbd>滚轮</kbd>缩放场景</div><div><kbd>单击</kbd>查看建筑</div>
+     <div><kbd>双击</kbd>拉近到落点</div><div><kbd>双指</kbd>缩放或平移</div>
+     <div><kbd>/</kbd>搜索地点</div><div><kbd>←</kbd><kbd>→</kbd>切换机位</div>
+     <div><kbd>H</kbd>隐藏或恢复界面</div><div><kbd>Esc</kbd>退出当前工具</div>
+    </div>
+    <p><b>单体</b>　选择建筑，点「单独查看建筑」切换立面、屋顶或导出 GLB。</p>
+    <p><b>漫游</b>　选择步行路线。空格暂停，R 回正。自由行走时用 WASD 移动，Shift 加速，Q / E 调整视高。</p>
+    <p><b>测距</b>　选取两点查看距离、高差和沿线剖面。移动指针可定位剖面采样点。</p>
+    <p id="about"></p>
+    <div class="placeLinks">
+     <a href="gallery.html" target="_blank" rel="noopener">影像馆 ↗</a>
+     <a href="../output/pdf/HUST-Plan.pdf" target="_blank" rel="noopener">总平面图 ↗</a>
+     <a href="credits.html" target="_blank" rel="noopener">数据与许可 ↗</a>
+    </div>
+   </section>
+  </div>
+ </div>
+ <button id="restore" title="恢复界面  H" data-icon="eye" hidden></button>
+ <section id="loading" aria-live="polite">
+  <div class="backdrop"></div><div class="welcome">
+   <img src="hust-seal.svg" alt=""><img class="school" src="hust-name.svg" alt="华中科技大学">
+   <div class="welcomeTitle">Cupid-华中科技大学三维校园</div>
+   <div id="progress"><i></i></div><div id="phase">准备校园模型</div>
+   <button id="retry" hidden>重新加载</button>
+   <a class="fallback" href="gallery.html">浏览图录与 360° 全景 ↗</a>
+  </div>
+ </section>
+ <noscript>请使用启用了 JavaScript 和硬件加速的浏览器打开本项目。</noscript>
+ <script src="publication.js"></script>
+ <script defer src="vendor/campus.js"></script>
+</body>
+</html>

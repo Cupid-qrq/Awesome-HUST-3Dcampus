@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据与许可 · Cupid-华中科技大学三维校园</title>
+<link rel="icon" href="hust-seal.svg">
+<style>
+*{box-sizing:border-box}
+:root{--dark:#173e35;--jade:#205844;--paper:#f7f6ef;--rule:#cfd8ca;--rust:#a94d2a;--serif:"Songti SC","STZhongsong","SimSun","Noto Serif CJK SC",serif;font:15px/1.94 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--dark);background:var(--paper)}
+body{margin:0}main{max-width:1110px;width:90%;margin:0 auto}
+header,header a,nav,.cover,dl,.keys{display:flex;align-items:center}
+header{justify-content:space-between;height:98px;border-bottom:1px solid #2b4a40}
+h1,h2,h3,p,dt,dd,dl{margin:0}
+header img{height:41px;width:41px;margin-right:11px}
+header img+img{width:167px;height:auto}nav{gap:24px}
+a{text-underline-offset:4px;color:inherit;text-decoration-color:#b2c1b5}
+header a{text-decoration:none}
+a:hover{color:var(--rust);text-decoration:underline}
+.cover{justify-content:space-between;gap:8%;padding:58px 0 44px}
+.cover img{display:block;width:36%;max-width:350px}
+b,.label{font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--rust)}
+h1{font:clamp(38px,5vw,65px)/1.44 var(--serif);letter-spacing:.035em;margin:8px 0 15px}
+p{color:#40594f}
+.cover p{font-size:16px;max-width:38em}
+dl{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0 31px;border-top:1px solid var(--rule)}
+dd{font-size:13px;margin-top:6px;color:#597166}
+dt{font:clamp(27px,4vw,47px)/1.21 Georgia}
+section{display:grid;grid-template-columns:24% 1fr;gap:4%;padding:43px 0 52px;border-top:1px solid var(--rule)}
+h2{font:26px/1.6 var(--serif)}
+h2 span{display:block;color:var(--rust);font:italic 17px Georgia;margin-bottom:12px}
+h3{font-size:16px;margin:0 0 5px;letter-spacing:.025em}
+p+h3,ol+h3,table+h3,.keys+h3{margin-top:27px}
+strong{font-weight:600;color:var(--dark)}
+.bar{height:11px;overflow:hidden;display:flex;gap:2px;margin:15px 0 5px}
+.bar i{background:#255643}.bar i:nth-child(2){background:#93b791}.bar i:nth-child(3){background:#c88453}.bar i:nth-child(4){background:#84afb2}
+.keys{font-size:13px;color:#567167;justify-content:space-between;gap:6px;flex-wrap:wrap}
+table{width:100%;font-size:14px;margin-top:10px;border-collapse:collapse;line-height:1.9}
+th,td{text-align:left;padding:12px 10px 12px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{width:23%;font-weight:550}td{color:#385349}
+ol{padding-left:20px;margin:0}
+ol li{padding:0 0 15px 10px}
+li::marker{font:italic 16px Georgia;color:var(--rust)}
+small{display:block;line-height:1.72;color:#5a7166;font-size:12px;padding-top:5px;overflow-wrap:anywhere}
+footer{padding:20px 0 57px;border-top:1px solid var(--dark);display:flex;justify-content:space-between;gap:24px;align-items:center;font-size:12px}
+@media(max-width:755px){
+ :root{font-size:14px}header{height:69px}header img{height:31px;width:31px;margin-right:6px}header img+img{width:117px}
+ nav{gap:13px;font-size:13px}header nav a:first-child{display:none}
+ .cover{padding:35px 0 28px;display:block}.cover p{font-size:14px}.cover img{display:none}
+ dl{grid-template-columns:1fr 1fr;gap:23px 15px;padding:23px 0}
+ section{display:block;padding:26px 0 33px}h2{font-size:23px;margin-bottom:17px}h2 span{display:inline-block;margin:0 10px 0 0}
+ td,th{padding:12px 8px 12px 0;font-size:13px}th{width:29%}.keys{justify-content:flex-start;gap:5px 14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a href="gallery.html"><img alt="" src="hust-seal.svg"><img alt="华中科技大学" src="hust-name.svg"></a>
+ <nav><a href="../output/pdf/HUST-Plan.pdf">总平面图</a><a href="gallery.html">影像馆</a><a id="open" href="./">三维校园 ↗</a></nav>
+</header>
+<div class="cover"><div>
+
+ <h1>数据与许可</h1>
+ <p>Cupid-华中科技大学三维校园</p>
+</div><img src="locator.svg" alt="主校区东西部分、水体与喻家山的相对位置"></div>
+<dl>
+ <div><dt>637</dt><dd>校内建筑对象</dd></div>
+ <div><dt>91</dt><dd>使用专门造型的对象</dd></div>
+ <div><dt>29,372</dt><dd>乔木实例</dd></div>
+ <div><dt>1 ∶ 1</dt><dd>场景单位与米的比例</dd></div>
+</dl>
+<section><h2><span>01</span>模型范围</h2><div>
+
+ <p>模型覆盖洪山主校区东西两区、喻家山与喻家湖。周边 172 个参照体块可在图层中单独显示。</p>
+ <p>637 个对象中有 346 个具有楼名，其余可按分区、用途或编号查询。</p>
+ <h3>建筑平面依据</h3>
+ <div class="bar" aria-label="开放街图 580 个，全球建筑图集 38 个，补绘 15 个，开放街图场地 4 个"><i style="flex:580"></i><i style="flex:38"></i><i style="flex:15"></i><i style="flex:4"></i></div>
+ <div class="keys"><span>580　OSM 建筑</span><span>38　GBA 轮廓</span><span>15　资料补绘</span><span>4　OSM 场地</span></div>
+ <p>轮廓面积按建筑平面索引计算。网格跨度包含檐口和连桥。</p>
+ <h3>建筑高度</h3>
+ <p>460 个对象结合 GBA 高度和建筑类型建模，85 个依据影像与类型，45 个依据地图层数，其余 47 个取自地图高度、公开资料和同类建筑。</p>
+ <h3>地形</h3>
+ <p>地形采用约 30 米分辨率的高程数据，经平滑、插值及道路整坡形成 4 米网格。喻家山主峰按 149.5 米校准。</p>
+
+</div></section>
+<section><h2><span>02</span>空间数据</h2><div>
+ <h3>坐标与单位</h3>
+ <p>投影中心为 114.417° E、30.517° N，采用 WGS 84 局部方位等距投影。Blender 的 X、Y、Z 轴指向东、北、上，glTF 的三轴指向东、上、南。单位为米。</p>
+ <table>
+  <tr><th>轮廓、道路与水系</th><td><a href="https://www.openstreetmap.org/relation/10717498">主校区 OSM 关系 10717498</a> 与邻域要素。道路宽度缺失时依据道路类型、车道数和现场关系推算。<small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></small></td></tr>
+  <tr><th>建筑轮廓与高度</th><td><a href="https://doi.org/10.14459/2025mp1782307">GlobalBuildingAtlas</a> 的 LoD1 区域子集，来自 <a href="https://source.coop/tge-labs/globalbuildingatlas-lod1">Source Cooperative</a>。按平面重叠关系匹配，结合建筑类型与项目资料修订。<small>Zhu et al. (2025) · GBA.LoD1 · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · <a href="https://github.com/zhu-xlab/GlobalBuildingAtlas#license-notice">各组件许可说明</a></small></td></tr>
+  <tr><th>地表起伏</th><td><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a> 和 <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles / SRTM</a> 的 N30 E114 瓦片。去除部分冠层与屋顶对地表的影响后，用于建立连续山麓和场地台地。<small>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. All rights reserved. <a href="https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf">GLO-30 licence</a> · SRTM, NASA / USGS.</small></td></tr>
+  <tr><th>植被分布</th><td><a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">Sentinel-2 L2A</a>，50RKU，2026 年 6 月 27 日、10 月 7 日及 11 月 29 日。红光与近红外波段用于计算植被指数。结合<a href="https://registry.opendata.aws/dataforgood-fb-forests/">高分辨率树冠高度图</a>、道路和水岸约束，按局部峰值及分层采样布置植物。<small>Contains modified Copernicus Sentinel data (2026). Meta &amp; World Resources Institute (2024), High Resolution Canopy Height Maps, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source imagery for CHM © 2016 Maxar.</small></td></tr>
+ </table>
+ <small>本项目资料整理日期为 2026 年 12 月 17 日。</small>
+</div></section>
+<section><h2><span>03</span>建筑参考</h2><div>
+ <ol>
+  <li><strong>南一楼与中轴</strong>　<a href="https://fdc.hust.edu.cn/info/1178/1773.htm">校方房产记录</a>、<a href="https://daydaynews.cc/zh-sg/history/3256806.html">历史照片</a>、<a href="https://m.thepaper.cn/newsDetail_forward_5101017">纪念碑资料</a>。用于比较主楼层次、门廊、中轴和碑体。</li>
+  <li><strong>梧桐语与校史馆</strong>　<a href="https://m.thepaper.cn/newsDetail_forward_2862503">梧桐语院落与平面</a>、<a href="https://aia.hust.edu.cn/__local/2/51/F1/AB3E0473A0A0B439C5FC44C53E3_621C8022_28F30B.pdf#page=2">校内会务指引</a>、<a href="https://www.libaofengstudio.com/?page_id=25745&amp;post_type=products">校史馆改造设计</a>。据此布置砖楼、玻璃门厅、报告厅和红色钢桁架。</li>
+  <li><strong>西十二楼与毕业花海</strong>　<a href="https://news.hust.edu.cn/info/1003/59470.htm">教学空间资料</a>、<a href="https://hq.hust.edu.cn/info/1015/5344.htm">总务后勤花田记录</a>及<a href="https://news.hust.edu.cn/info/1004/58964.htm">毕业季图文</a>。结合花田轮廓、通行小径及花种搭建夏季场景。</li>
+  <li><strong>体育建筑</strong>　<a href="https://www.archiposition.com/items/ba36e3b570">游泳馆建筑设计</a>、<a href="https://news.hust.edu.cn/info/1002/46344.htm">建设报道</a>和<a href="https://news.hust.edu.cn/info/1002/48953.htm">落成报道</a>。折板屋面、连续斜柱、格栅和室外大台阶为重点。</li>
+  <li><strong>教学与科研</strong>　<a href="https://fdc.hust.edu.cn/info/1178/1751.htm">计算机与人工智能大楼记录</a>及<a href="https://m.thepaper.cn/baijiahao_16499483">建筑照片</a>，<a href="https://wnlo.hust.edu.cn/info/1104/5031.htm">光电信息大楼</a>及<a href="https://wnlo.hust.edu.cn/gdzx/info/1244/3221.htm">外墙构造参考</a>。窗带、退台及遮阳屏按可辨识的外观拆分。</li>
+  <li><strong>居住组团</strong>　<a href="https://jjc.hust.edu.cn/info/1091/1692.htm">研究生公寓</a>、<a href="https://cs.hust.edu.cn/info/1437/1788.htm">博士生公寓一期</a>、<a href="https://jjc.hust.edu.cn/info/1096/2208.htm">二期建设规模</a>、<a href="https://news.hust.edu.cn/info/1003/57834.htm">二期施工进度</a>及<a href="https://www.hongshan.gov.cn/xxgk/jbxxgk/shgysy/hjbh/hpgg/201405/t20140506_245479.shtml">喻园居住区</a>。</li>
+  <li><strong>山水与道路</strong>　<a href="https://news.hust.edu.cn/info/1002/59193.htm">喻家山主峰记录</a>、<a href="https://hb.ifeng.com/c/8O9k0kiRkSB">湖溪门影像</a>、<a href="https://m.thepaper.cn/newsDetail_forward_23754882">青年园入口影像</a>、<a href="https://nerc.hust.edu.cn/info/1228/1633.htm">校园循环车资料</a>、<a href="https://www.thepaper.cn/newsDetail_forward_28494834">校园风貌照片</a>与<a href="https://news.sina.com.cn/c/2020-10-09/doc-iivhuipp8722865.shtml">建筑图文</a>。</li>
+ </ol>
+ <p>公开照片、平面示意及 Esri <a href="https://livingatlas.arcgis.com/wayback/">Wayback</a> 历史底图用于比对可见特征和方位。图录、全景与影片画面均由本模型渲染。</p>
+</div></section>
+<section><h2><span>04</span>创作与使用</h2><div>
+ <h3>标识与材质</h3>
+ <p>校徽、校名及其视觉识别权益归<a href="https://vi.hust.edu.cn/">华中科技大学</a>。标识曲线参考黄宇希发布的 <a href="https://ctan.org/pkg/hustvisual">hustvisual</a> 源包（LPPL 1.3c）。</p>
+ <p>晴昼、斜阳和暮色采用 Poly Haven 的 <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky">Kloofendal</a>、<a href="https://polyhaven.com/a/qwantani_late_afternoon_puresky">Qwantani</a>、<a href="https://polyhaven.com/a/qwantani_dusk_2_puresky">Qwantani Dusk 2</a> 天空环境。树皮、草地、花岗岩及路面纹理也选自其 <a href="https://polyhaven.com/license">CC0 资源</a>。立面、窗格、花朵、人物、车辆、标志与街具由程序生成。</p>
+ <h3>渲染与交互</h3>
+ <p>使用 Blender 4.5 LTS / Cycles 渲染日景图、球面全景和镜头序列。影片声音由项目脚本合成。三维浏览器使用 <a href="vendor/THREE-LICENSE.txt">Three.js（MIT）</a>。</p>
+ <h3>日影计算</h3>
+ <p>日影工具按主校区投影中心和北京时间计算太阳位置，使用美国国家海洋和大气管理局的<a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">太阳位置近似公式</a>。</p>
+
+</div></section>
+<footer><span>Cupid-华中科技大学三维校园</span><a href="gallery.html">回到影像馆 ↗</a></footer>
+</main>
+<script src="publication.js"></script>
+<script>
+ const home=document.getElementById('open');
+ if(home){
+  home.href='index.html';
+  if(!window.CAMPUS_GUIDE){
+   for(const a of document.querySelectorAll('nav a:not(#open)'))a.remove();
+   for(const a of document.querySelectorAll('a[href="gallery.html"]'))a.href='index.html';
+   document.querySelector('footer a').textContent='回到三维校园 ↗';
+  }
+ }
+</script>
+</body>
+</html>

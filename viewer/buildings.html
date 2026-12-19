@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>建筑对照 · Cupid-华中科技大学三维校园</title>
+<link rel="icon" href="hust-seal.svg">
+<link rel="stylesheet" href="buildings.css">
+</head>
+<body>
+<main>
+<header>
+ <a class="brand" href="index.html" title="进入三维校园"><img src="hust-seal.svg" alt=""><img src="hust-name.svg" alt="华中科技大学"></a>
+ <nav><a href="index.html">三维校园</a><a href="overhead.html">正射图</a><a href="credits.html">模型依据</a></nav>
+</header>
+<section id="board">
+ <div class="heading">
+  <div><h1>建筑对照</h1></div>
+  <div id="views" aria-label="投影方向">
+   <button data-v="a">轴测</button><button data-v="s">南</button><button data-v="e">东</button><button data-v="n">北</button><button data-v="w">西</button><button data-v="p">屋顶</button>
+  </div>
+  <button id="download" class="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></svg>导出对照图</button>
+ </div>
+ <div id="draw">
+  <div id="portraits" class="figures"><canvas id="paper" aria-label="相同比例的建筑模型正投影"></canvas>
+   <div id="labels"></div>
+  </div>
+  <div id="empty" hidden>从下方单体库中选择一至四个模型</div>
+ </div>
+ <div class="options">
+  <p id="caption"></p>
+  <div><button id="reset">恢复示例</button><button id="clear">清空对照</button></div>
+ </div>
+</section>
+<section id="shelf">
+ <div class="heading library">
+  <h2>单体库 <small id="total"></small></h2>
+  <div class="filters">
+   <label><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.4 5.4"/></svg><input type="search" id="q" placeholder="名称、拼音或编号" aria-label="查找单体"></label>
+   <select id="zone" aria-label="分区"><option value="">全部分区</option></select>
+   <select id="type" aria-label="用途"><option value="">全部用途</option></select>
+   <select id="sorting" aria-label="排序"><option value="">地标优先</option><option value="z">模型最高点</option><option value="x">东西跨度</option><option value="y">南北跨度</option><option value="a">轮廓占地</option><option value="e">自西向东</option></select>
+  </div>
+ </div>
+ <div id="collection"></div>
+ <div id="none" hidden>没有符合条件的单体。<button id="all">重置筛选</button></div>
+ <div class="pager"><button id="prev" aria-label="上一页">←</button><span id="numbers"></span><button id="next" aria-label="下一页">→</button></div>
+</section>
+<footer>
+ <p>跨度包含檐口、平台和附属构件。高度以建筑基面为零。</p>
+ <p>地图数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，含 GlobalBuildingAtlas 非商业许可资料。<a href="credits.html">查阅来源与使用说明 ↗</a></p>
+</footer>
+</main>
+<button id="return">↑　查看对照　<span id="selection"></span></button>
+<div id="toast" role="status" hidden></div>
+<script src="ortho-data.js"></script>
+<script src="buildings.js"></script>
+</body>
+</html>

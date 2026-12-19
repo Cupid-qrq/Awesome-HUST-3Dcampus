@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#f6f4ec">
+ <title>影像馆 · Cupid-华中科技大学三维校园</title>
+ <link rel="icon" href="hust-seal.svg">
+ <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+ <header>
+  <a class="identity" href="gallery.html"><img src="hust-seal.svg" alt=""><span><img src="hust-name.svg" alt="华中科技大学"><small>Cupid · 影像馆</small></span></a>
+  <nav aria-label="影像内容">
+   <button data-mode="plates">建筑图录</button><button data-mode="stations">360° 全景</button><button data-mode="chapters">漫游影片</button>
+  </nav>
+  <div class="tail">
+   <a href="../output/pdf/HUST-Plan.pdf" target="_blank" rel="noopener">总平面图<span data-icon="external"></span></a>
+   <a class="visit" id="visit" href="./">三维校园<span data-icon="box"></span></a>
+  </div>
+ </header>
+ <main>
+  <section class="stage" aria-label="校园影像">
+   <div id="media">
+    <div id="picture"><img id="plate" draggable="false" alt=""></div>
+    <div id="lighting">
+     <button id="day" title="Blender Cycles 日景">日景</button>
+     <button id="dusk" title="Three.js 暮色模拟">暮色</button>
+    </div>
+    <div id="room" hidden>
+     <div id="shell"><div id="cube"></div></div>
+     <div id="marks"></div>
+     <div id="azimuth"><div id="needle">N<span></span></div><output id="heading">0°</output></div>
+     <div class="orbitbar">
+      <button id="spin" title="自动旋转" data-icon="rotate"></button>
+      <button id="markers" title="切换附近机位" data-icon="sign"></button>
+      <button id="zoomIn" title="放大" data-icon="plus"></button>
+      <button id="zoomOut" title="缩小" data-icon="minus"></button>
+      <button id="start" title="回到初始方向" data-icon="focus"></button>
+     </div>
+     <span id="panohint">拖动环顾四周　·　滚轮或双指缩放</span>
+    </div>
+    <video id="video" playsinline preload="none" controls poster="plates/gate.jpg" hidden>此浏览器不能播放影片。</video>
+    <div id="wait" role="status" hidden></div>
+    <div class="screenTools">
+     <button id="clean" title="沉浸浏览  H" data-icon="expand"></button>
+     <button id="full" title="全屏  F" data-icon="full"></button>
+    </div>
+    <button class="turn previous" id="prev" title="上一处  ←" data-icon="prev"></button>
+    <button class="turn next" id="next" title="下一处  →" data-icon="next"></button>
+   </div>
+   <div class="legend">
+    <div class="headline"><span id="cnt"></span><h1 id="title"></h1></div>
+
+    <a id="image" target="_blank" rel="noopener">查看原图</a>
+    <button id="browse" data-icon="menu" title="场景索引"></button>
+    <p id="subtitle"></p>
+   </div>
+   <div class="locator" id="locator">
+    <div class="locatorLabel"><small>取景位置</small><span id="zone"></span><span class="north">↑　北</span></div>
+    <div class="frameMap"><div id="diagram"><i></i></div></div>
+   </div>
+  </section>
+  <aside id="index">
+   <div class="section"><h2 id="indexTitle">场景索引</h2><span id="size"></span><button id="close" title="收起目录" data-icon="close"></button></div>
+   <div id="entries" aria-label="场景索引"></div>
+  </aside>
+  <button id="shade" hidden aria-label="关闭目录"></button>
+ </main>
+ <footer>
+
+  <a href="../output/pdf/HUST-Atlas.pdf" target="_blank" rel="noopener">校园图册 PDF</a>
+  <a href="../output/pdf/HUST-Plan.pdf" target="_blank" rel="noopener" id="plan">总平面图</a>
+  <a href="credits.html" target="_blank" rel="noopener">模型与来源</a>
+  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" id="credit">© OpenStreetMap contributors</a>
+ </footer>
+ <script src="publication.js"></script>
+ <script src="gallery.js"></script>
+</body>
+</html>

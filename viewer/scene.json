@@ -1,0 +1,147 @@
+{
+  "afternoon_1k.hdr": {
+    "bytes": 1115880,
+    "sha256": "9ac3609a3b1381c1c5f0775abf65835ac4215739b5860c60883cf0b215132dfd",
+    "pack": "6f13ded1b77a3521e491cb80ec84863074ee90718d68a01dcf2a04aab32bb584"
+  },
+  "axis.glb": {
+    "bytes": 8288500,
+    "sha256": "b7bfcfb7fdfee20447d3e25634e6e944de2591e4c7fb0d4851376312180cc2a9",
+    "pack": "9858bd763ee3666cde6122a3e8b266a48bf3a10d5c61ed5ed5fb3e95298ff096"
+  },
+  "botany.glb": {
+    "bytes": 19000336,
+    "sha256": "1a369a5c2ed405ccdb3d57bd72a0b8718442001a52925862c3c93a076c23b568",
+    "pack": "411da3c049da8e8f2189a73735928b7ad7006c18dc6ce62c5088aafe3809912b"
+  },
+  "bridges.glb": {
+    "bytes": 10719984,
+    "sha256": "f3146b5c47fbc532d82dcb920699d04f71b8b602a67e9dee84bd45eca20c48f6",
+    "pack": "70661b055be0c4742631a6a4968b3266a63e9ce61fcb1adef5c9762157c6e777"
+  },
+  "buildings.glb": {
+    "bytes": 29619900,
+    "sha256": "876f63ee6696c1aad471ea0668ea489b9c73876ff4af6d37904fd68a1c0e15eb",
+    "pack": "f169802edb6fcc2abd8c71cc82b904bf5c27178f13272cfe83ed2708c8289430"
+  },
+  "catalog.json": {
+    "bytes": 490298,
+    "sha256": "1ead53da4e2aef075bf49057882348bc99cf590c11c6fa5e8654858fd5d6bac1",
+    "pack": "4d7b59a2b3bfc842f380e8eb8bc9d1ebba6653b5b7dc2e8fcbb9879933f0a7f0"
+  },
+  "context.glb": {
+    "bytes": 2603704,
+    "sha256": "382eec9ce166fc3d248dbda25f7c9ffc72e0d9ecaa79176c4370634c4f595294",
+    "pack": "2daf9839b805049178fba132e9d01d33fa5236adda7fece8c53e607c5172c74b"
+  },
+  "day_1k.hdr": {
+    "bytes": 1435119,
+    "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798",
+    "pack": "602a5241dd0d4413ddf2227a8bac3e1cfe71e446fcaad7e56bf80be1b780242a"
+  },
+  "details.glb": {
+    "bytes": 1210548,
+    "sha256": "98dc4066e86cc85aa1a7a3184b2ca4e4c3406ba6009bc80d55fae051427d2a9a",
+    "pack": "c06c176246587559d40f25a6ea7e8905b598a29cbba93631137cb1333e8c6f7a"
+  },
+  "dusk_1k.hdr": {
+    "bytes": 1166018,
+    "sha256": "56dc9cb681f2641c08377e20e83fa5e4865fd900bcce26a15a1883580139b5e2",
+    "pack": "f20ec8b8c5e1ee44b575e3277b72e860a426bf7e48f7a5bc30717f43068e467f"
+  },
+  "elev.bin": {
+    "bytes": 1332450,
+    "sha256": "5abb1e7be92b27488ae0a9b68d1bc495afae31313f5b47ae9f88f21749a927b7",
+    "pack": "9d4993373b2271ce8da8b6a8a7e98a41a8d50027d42756dfea3439227b4d1d64"
+  },
+  "elev.json": {
+    "bytes": 453,
+    "sha256": "e9fd8028302fd98f7f8382cbfe1e7c374f5f2d50c062223c8fdc44400345d7e3",
+    "pack": "3053ac2c3cdc95d373a5f6497c9a895668cb0958becf2394ccec73f08675a0f6"
+  },
+  "extras.glb": {
+    "bytes": 2030260,
+    "sha256": "9ea801bb63ede26132a870c872e656d935d7fdd2440cd9897c70787a08bba989",
+    "pack": "e4f591b1cc6e433d52776c819d0625829c5bd189382805618b1ec335d3cfbac0"
+  },
+  "flowers.glb": {
+    "bytes": 1613972,
+    "sha256": "8279d1dc7ed2b1c74a198ccf4dd8e85d3a0b5f706963f74e3d0fd721fe8bd7cb",
+    "pack": "1941b29639aabcf333e283c08fa9d33fac73e1c2679336c30ce6e9835b4711a0"
+  },
+  "forest.glb": {
+    "bytes": 2321424,
+    "sha256": "4ec911482f323762dffb789ddf7b7fd4ce84d31a99f3986b42c2f664d49ccbeb",
+    "pack": "85b8639107fb314ddde82f06f9fb486c4eb2efa29a15421a24676356e8fd9f93"
+  },
+  "gardens.glb": {
+    "bytes": 11877008,
+    "sha256": "52765c047b65611ab4da74cecca34525ff007d2dffcfc5db997792fa7d8152cb",
+    "pack": "7f6e2b33e0b8ed587966e443ee0316b3b5696441b1bc6b5d35c72a1a999530fd"
+  },
+  "grove.glb": {
+    "bytes": 1145268,
+    "sha256": "cc88f358da8ec6192a356ca132f85174c280f3efe759093714dd915b9e915e59",
+    "pack": "a7da7a63c997ca0bf9db5a4cd08ae5788317d553cd246365e30b319962142142"
+  },
+  "landmarks.glb": {
+    "bytes": 42659796,
+    "sha256": "07aa5d16c6a97c0818c10457c56f384c523c8a3ba039aaae71a7409cc4944190",
+    "pack": "7fd269bf319884bcea3cb7ae9655fa9b787b9c31a7ac0ade1b80332466dee827"
+  },
+  "life.glb": {
+    "bytes": 1569068,
+    "sha256": "61e19d5b03af0b3422629150102f1ec683a8802a33985f458bad594dc0765d66",
+    "pack": "3fc9ffde46a69668743d6cf35d19029d04383a5097b67c52e5708708b2b83580"
+  },
+  "meadow.glb": {
+    "bytes": 845012,
+    "sha256": "2fcb0660b65cadb690617538e9f3169b103f54a47b4ad921059e69270de190ce",
+    "pack": "fd98a6b64394cd7ddf7ef8eedb881cb450b07340c713739dd8138ba73197de1d"
+  },
+  "meshmetrics.json": {
+    "bytes": 19617,
+    "sha256": "83ee1b0dce5ebc70f23c76fe1483593f37392806e1b71679b8d8450b9e756cad",
+    "pack": "9914bcc78ef404cb87ea503dc3802c2183bdd34e6d244042a979356bc5113035"
+  },
+  "objects.glb": {
+    "bytes": 3737448,
+    "sha256": "34e30ef5c91884de56019d69fecbe6fbd59ae02659ddac7fd8db12a5f8feaa3e",
+    "pack": "10b442ee3b89adf24d993dcb55643c89f367a4f882e2fbba123e64554a73500c"
+  },
+  "plants.bin": {
+    "bytes": 1325728,
+    "sha256": "c8269a0abab5cb08d0eb190879503d8aeb51882fc27956b28a3db7a9641d9066",
+    "pack": "f5b32dfee94265d6616bccaee5ad163d78a1768ab0bce56cb15c8697233e682e"
+  },
+  "roads.glb": {
+    "bytes": 51741556,
+    "sha256": "0dce4acd3d66fddb04b017e459c98f08d9f71474691fb6d892cf8dc30b95f913",
+    "pack": "41ba44e49c6486015774bab646fb28f6fa89c4b73b349231b11bc02f4c35bbf9"
+  },
+  "sports.glb": {
+    "bytes": 8684192,
+    "sha256": "335c014fbe5d674392455c3a89d9194b310a4c42a405b5d612c02c617677ee0f",
+    "pack": "d6fabdfd4a903e8c2cfabf437f271a9fa476ec63413e7f81196bbac5d7953c72"
+  },
+  "terrain.glb": {
+    "bytes": 36515916,
+    "sha256": "2c97cbc4d8f4c3a603864e16dcb5c45437c7b47af4f73a8a2bc8d531ea5d9d1d",
+    "pack": "17d32ade7995fec2c008461b94ee49dfb9cde01e0134747be67f1630461e4a66"
+  },
+  "walks.json": {
+    "bytes": 174143,
+    "sha256": "c178b304641d7536dfb30642173e095bdb74b0621f497adce50cb7a097c4a548",
+    "pack": "2689e0ce86b5470a2a29aec3821bf652fd4bb0cf40adfae5e55323c051508ad0"
+  },
+  "water.glb": {
+    "bytes": 696232,
+    "sha256": "5a9bbdf0beaf999840a96328099b91f21541e2d2b92686ddedff3ff1b6a3b4cf",
+    "pack": "fe962c1f09a4a6c1c94e9a5b0bb6eedb393fb71fd97e4c8d6ba58e5b97618f95"
+  },
+  "works.glb": {
+    "bytes": 4342928,
+    "sha256": "c0f308bc45aac9de6895966b0c4b63f948d7557bb105aae609ca1ce2e5d59dfa",
+    "pack": "06ad3a9158198b90bf1ed67c776d174716a6af44a1542b597e40eee9092da599"
+  }
+}
